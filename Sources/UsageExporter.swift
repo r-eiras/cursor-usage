@@ -87,11 +87,20 @@ final class UsageExporter: NSObject, WKDownloadDelegate {
 
     static let triggerScript = #"""
     (() => {
-      const button = Array.from(document.querySelectorAll('button')).find(item => item.textContent.trim() === 'Export CSV' && !item.disabled);
-      // An account with no usage in the range has nothing to export; say so instead of waiting for a button.
-      if (!button) return /No\s+usage\s+events\s+found|No\s+Events\s+Found/i.test(document.body.innerText || '') ? 'empty' : false;
-      button.click();
-      return true;
+      const available = item => !item.disabled && item.getAttribute('aria-disabled') !== 'true' &&
+        !item.closest('[hidden]') && getComputedStyle(item).display !== 'none' && getComputedStyle(item).visibility !== 'hidden';
+      // Cursor has used both a direct button and a menu item for this action.
+      const action = Array.from(document.querySelectorAll('button, [role="menuitem"]'))
+        .find(item => item.textContent.trim() === 'Export CSV' && available(item));
+      if (action) { action.click(); return true; }
+      if (/No\s+usage\s+events\s+found|No\s+Events\s+Found/i.test(document.body.innerText || '')) return 'empty';
+      const menu = document.querySelector('button[aria-label="More actions for usage events"]');
+      // Opening the menu is not an export: the next polling pass selects the item after it renders.
+      if (menu && available(menu) && menu.getAttribute('aria-expanded') !== 'true') {
+        // A standalone click follows the menu's keyboard activation path.
+        menu.click();
+      }
+      return false;
     })()
     """#
     static let linkScript = #"""
