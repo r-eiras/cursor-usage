@@ -58,6 +58,7 @@ with tempfile.TemporaryDirectory(prefix='cursor-usage-build-') as temporary:
         test('BrowserButton',['BrowserSignInButton.swift'],['AppKit'])
         test('CardUI',['Usage.swift','Analytics.swift','Preferences.swift','QuotaPace.swift','CursorMark.swift','SettingsStyle.swift','QuotaCard.swift'],['AppKit'])
         test('WebView',['Usage.swift'],['AppKit','WebKit'])
+        test('ExportMenu',['Usage.swift','Analytics.swift','UsageExporter.swift'],['AppKit','WebKit'])
     app = work/'Cursor Usage.app'
     binary = app/'Contents/MacOS/CursorUsage'
     binary.parent.mkdir(parents=True,exist_ok=True)
