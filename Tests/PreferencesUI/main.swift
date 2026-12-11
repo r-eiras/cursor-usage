@@ -115,9 +115,9 @@ MainActor.assumeIsolated {
         check(preview.image != nil && preview.image?.isTemplate == false, "The preview shows the icon in its usage color")
         panel.onPreviewUsage = nil; panel.updateReadings()
         let legend = views.compactMap { $0 as? NSTextField }.map(\.stringValue)
-        check(["< 30%", "30–60%", "60–90%", "≥ 90%"].allSatisfy(legend.contains), "Icon color shows the four levels next to the choice")
+        check(["< 30%", "30–60%", "60–90%", "90–100%", "> 100%"].allSatisfy(legend.contains), "Icon color shows all five levels next to the choice")
         let samples = views.compactMap { $0 as? NSImageView }.filter { $0.frame.height == 14 }
-        check(samples.count == 4 && samples.last?.image === CursorMark.icon(style: .app, usage: 0.95), "Each level shows the icon in its color")
+        check(samples.count == 5 && samples.last?.image === CursorMark.icon(style: .app, usage: 1.05), "Each level shows the icon in its color")
         func note() -> String { views.compactMap { $0 as? NSTextField }.first { $0.font?.pointSize == 10 && $0.frame.height == 42 }?.stringValue ?? "" }
         change(pickers[5], 2); check(note().contains(L("Zera à meia-noite", "Resets at midnight")), "The day basis explains today's allowance")
         change(pickers[5], 0); check(note() == L("O ícone fica sempre na cor da barra.", "The icon always keeps the menu bar's color.") && samples.allSatisfy { $0.alphaValue < 1 }, "Turning colors off says so and dims the legend")

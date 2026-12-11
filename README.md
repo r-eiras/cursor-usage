@@ -97,7 +97,8 @@ Changes apply when you click **Save**. While Settings is open the app also shows
 | under 30% | normal |
 | 30% to 60% | yellow |
 | 60% to 90% | orange |
-| 90% or more | red |
+| 90% through 100% | red |
+| over 100% | purple |
 
 Choose whether the **icon** follows the cycle or today, or has no color. Tick **Numbers too** to color today and the cycle, each by its own usage; on a personal plan the number follows the included usage. Colors always follow what you **used**, even if the menu shows what is left.
 

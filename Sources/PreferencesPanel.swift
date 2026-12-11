@@ -21,7 +21,7 @@ import AppKit
     private let mode = NSPopUpButton(), basis = NSPopUpButton()
     private let iconStyle = NSPopUpButton(), iconColor = NSPopUpButton(), opening = NSPopUpButton(), density = NSPopUpButton(), sync = NSPopUpButton(), language = NSPopUpButton()
     // One sample per color level, so the thresholds are visible next to the choice.
-    private let iconLegend: [(usage: Double, image: NSImageView, label: NSTextField)] = [(0.1, "< 30%"), (0.45, "30–60%"), (0.75, "60–90%"), (0.95, "≥ 90%")].map { ($0.0, NSImageView(), NSTextField(labelWithString: $0.1)) }
+    private let iconLegend: [(usage: Double, image: NSImageView, label: NSTextField)] = [(0.1, "< 30%"), (0.45, "30–60%"), (0.75, "60–90%"), (0.95, "90–100%"), (1.05, "> 100%")].map { ($0.0, NSImageView(), NSTextField(labelWithString: $0.1)) }
     private let iconColorNote = NSTextField(wrappingLabelWithString: "")
     private let colorNumbers = NSButton(checkboxWithTitle: L("Números também, cada um pelo seu período", "Numbers too, each by its own period"), target: nil, action: nil)
     private let showIcon = NSButton(checkboxWithTitle: L("Mostrar ícone", "Show icon"), target: nil, action: nil)
@@ -83,7 +83,7 @@ import AppKit
             control.frame = NSRect(x: 188, y: y, width: 280, height: 26); control.font = .systemFont(ofSize: 12); control.target = self; control.action = #selector(changed); parent.addSubview(control)
         }
         for (index, sample) in iconLegend.enumerated() {
-            let x = 188 + CGFloat(index) * 70
+            let x = 108 + CGFloat(index) * 72
             sample.image.frame = NSRect(x: x, y: 290, width: 14, height: 14); sample.image.imageScaling = .scaleProportionallyUpOrDown; bar.addSubview(sample.image)
             sample.label.frame = NSRect(x: x + 18, y: 289, width: 52, height: 16); sample.label.font = .monospacedDigitSystemFont(ofSize: 10, weight: .regular); sample.label.textColor = .secondaryLabelColor; bar.addSubview(sample.label)
         }

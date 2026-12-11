@@ -97,7 +97,8 @@ As mudanças valem quando você clica em **Salvar**. Enquanto as Configurações
 | menos de 30% | normal |
 | de 30% a 60% | amarelo |
 | de 60% a 90% | laranja |
-| 90% ou mais | vermelho |
+| de 90% a 100% | vermelho |
+| acima de 100% | roxo |
 
 Escolha se o **ícone** acompanha o ciclo, o dia, ou fica sem cor. Marque **Números também** para colorir hoje e o ciclo, cada um pelo seu uso; no plano pessoal, o número segue a cota incluída. As cores seguem sempre o que você **usou**, mesmo que o menu mostre o que sobra.
 
