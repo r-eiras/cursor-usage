@@ -4,7 +4,7 @@ See how much of your Cursor plan you have used, right in the Mac menu bar.
 
 [Português (Brasil)](README.pt-BR.md) · [What's new](https://github.com/r-eiras/cursor-usage/releases/latest) · [Report a problem](https://github.com/r-eiras/cursor-usage/issues/new)
 
-**Version 3.6.1 · Apple Silicon Mac (M1 or later) · macOS 14 Sonoma or later · free and open source**
+**Version 3.6.2 · Apple Silicon Mac (M1 or later) · macOS 14 Sonoma or later · free and open source**
 
 This is an independent project. It is not made or endorsed by Cursor (Anysphere).
 
@@ -97,7 +97,8 @@ Changes apply when you click **Save**. While Settings is open the app also shows
 | under 30% | normal |
 | 30% to 60% | yellow |
 | 60% to 90% | orange |
-| 90% or more | red |
+| 90% through 100% | red |
+| over 100% | purple |
 
 Choose whether the **icon** follows the cycle or today, or has no color. Tick **Numbers too** to color today and the cycle, each by its own usage; on a personal plan the number follows the included usage. Colors always follow what you **used**, even if the menu shows what is left.
 

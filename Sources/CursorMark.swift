@@ -6,20 +6,25 @@ import AppKit
     // A dot in the accent color after the reading while an update is available.
     static let updateBadge = "●"
     // The icon's color follows how much of the allowance or personal limit is used: the menu bar's own color
-    // below 30%, then yellow, orange from 60% and red from 90%.
-    static func usageColor(_ fraction: Double?) -> NSColor? {
+    // below 30%, then yellow, orange from 60%, red from 90% and purple above 100%.
+    private static func colorIndex(_ fraction: Double?) -> Int? {
         guard let fraction, fraction >= 0.3 else { return nil }
-        return fraction < 0.6 ? .systemYellow : fraction < 0.9 ? .systemOrange : .systemRed
+        if fraction < 0.6 { return 0 }
+        if fraction < 0.9 { return 1 }
+        return fraction <= 1 ? 2 : 3
+    }
+    private static let iconColors: [NSColor] = [.systemYellow, .systemOrange, .systemRed, .systemPurple]
+    static func usageColor(_ fraction: Double?) -> NSColor? {
+        colorIndex(fraction).map { iconColors[$0] }
     }
     // Numbers use the same levels, darkened on a light menu bar where yellow and orange text would be hard to read.
-    private static let textColors: [NSColor] = [(NSColor.systemYellow, (0.62, 0.45, 0.0)), (.systemOrange, (0.78, 0.36, 0.0)), (.systemRed, (0.80, 0.12, 0.10))].map { color, light in
+    private static let textColors: [NSColor] = zip(iconColors, [(0.62, 0.45, 0.0), (0.78, 0.36, 0.0), (0.80, 0.12, 0.10), (0.49, 0.19, 0.67)]).map { color, light in
         NSColor(name: nil) { appearance in
             appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? color : NSColor(srgbRed: light.0, green: light.1, blue: light.2, alpha: 1)
         }
     }
     static func textColor(_ fraction: Double?) -> NSColor {
-        guard let fraction, fraction >= 0.3 else { return .labelColor }
-        return textColors[fraction < 0.6 ? 0 : fraction < 0.9 ? 1 : 2]
+        colorIndex(fraction).map { textColors[$0] } ?? .labelColor
     }
     // `parts`, when given, colors each piece of the reading by its own usage; otherwise the text keeps the bar's color.
     static func configure(_ button: NSButton, title: String, showsIcon: Bool, style: MenuIconStyle = .cursor, updateBadge: Bool = false, usage: Double? = nil,
@@ -44,7 +49,8 @@ import AppKit
     // The menu bar icon for a style at a usage level; settings draw its legend with the same images.
     static func icon(style: MenuIconStyle, usage: Double?) -> NSImage {
         let base = style == .app ? appImage() : image()
-        return usageColor(usage).map { tinted(base, $0, key: "\(style.rawValue)-\(usage.map { $0 < 0.6 ? 1 : $0 < 0.9 ? 2 : 3 } ?? 0)") } ?? base
+        guard let index = colorIndex(usage), let color = usageColor(usage) else { return base }
+        return tinted(base, color, key: "\(style.rawValue)-\(index)")
     }
     private static let tintedImages: NSCache<NSString, NSImage> = { let cache = NSCache<NSString, NSImage>(); cache.countLimit = 8; return cache }()
     // One cached image per style and level, so the button keeps the same instance between readings.

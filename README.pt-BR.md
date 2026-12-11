@@ -4,7 +4,7 @@ Veja quanto do seu plano do Cursor você já usou, direto na barra de menus do M
 
 [English](README.md) · [Novidades](https://github.com/r-eiras/cursor-usage/releases/latest) · [Relatar um problema](https://github.com/r-eiras/cursor-usage/issues/new)
 
-**Versão 3.6.1 · Mac com Apple Silicon (M1 ou mais novo) · macOS 14 Sonoma ou mais novo · gratuito e de código aberto**
+**Versão 3.6.2 · Mac com Apple Silicon (M1 ou mais novo) · macOS 14 Sonoma ou mais novo · gratuito e de código aberto**
 
 Este é um projeto independente. Não é feito nem endossado pelo Cursor (Anysphere).
 
@@ -97,7 +97,8 @@ As mudanças valem quando você clica em **Salvar**. Enquanto as Configurações
 | menos de 30% | normal |
 | de 30% a 60% | amarelo |
 | de 60% a 90% | laranja |
-| 90% ou mais | vermelho |
+| de 90% a 100% | vermelho |
+| acima de 100% | roxo |
 
 Escolha se o **ícone** acompanha o ciclo, o dia, ou fica sem cor. Marque **Números também** para colorir hoje e o ciclo, cada um pelo seu uso; no plano pessoal, o número segue a cota incluída. As cores seguem sempre o que você **usou**, mesmo que o menu mostre o que sobra.
 
